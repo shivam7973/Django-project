@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="container mt-5">
+    <div class="text-center mb-4">
+        <h2>Contact Us</h2>
+        <p>Have questions? Get in touch with us.</p>
+    </div>
+
+    <div class="row">
+
+        <!-- Contact Form -->
+        <div class="col-md-6">
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" name="subject" class="form-control" placeholder="Subject">
+                </div>
+
+                <div class="mb-3">
+                    <textarea name="message" class="form-control" rows="4" placeholder="Message"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-md-6">
+            <h5>Hospital Address</h5>
+            <p>123 Health Street, Bangalore, India</p>
+
+            <h5>Phone</h5>
+            <p>+91 98765 43210</p>
+
+            <h5>Email</h5>
+            <p>info@hospital.com</p>
+
+            <h5>Working Hours</h5>
+            <p>Mon - Sun : 24/7 Emergency Services</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer style="position:fixed;
+   bottom: 0;
+   height: 160px;
+    width: 100vw;
+    background-color: black;
+    color: white;
+    text-align: center;
+    display: flex;
+    justify-content:center;
+    align-items: center;">
+    <div>
+        <div  style="display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    margin-bottom: 10px;">
+
+            <!-- About -->
+            <div    style="width: 300px;
+    margin: 30px;
+    text-align: left;">
+                <h5>About Hospital</h5>
+                <p>We provide quality healthcare with experienced doctors and modern facilities.</p>
+            </div>
+<br/>
+            <!-- Quick Links -->
+            <div   style="width: 300px;
+    margin: 20px;
+    text-align: left;">
+                <h5 >Quick Links</h5>
+                <ul style="text-decoration: underline;">
+                    <li><a href="{% url 'hm' %}" class="text-white">Home</a></li>
+                    <li><a href="{% url 'ser' %}" class="text-white">Services</a></li>
+                    <li><a href="{% url 'Ab' %}" class="text-white">About</a></li>
+                    <li><a href="{% url 'cn' %}" class="text-white">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Social Media -->
+            <div   style="width: 300px;
+    margin: 30px;
+    text-align: left;">
+                <h5 >Follow Us</h5>
+                <p style="text-decoration: underline;">
+                <a href="#" class="text-white me-2">Facebook</a><br>
+                <a href="#" class="text-white me-2">Instagram</a><br>
+                <a href="#" class="text-white me-2">Twitter</a>
+                </p>
+            </div>
+
+        </div>
+
+        <hr class="bg-white">
+        <div class="text-center">
+            <p>© 2026 Medical Website | All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Project</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+{% if messages %}
+{% for message in messages %}
+<script>
+    alert("{{ message }}");
+</script>
+{% endfor %}
+{% endif %}
+<body>
+
+<!-- NAVBAR -->
+
+<div  >
+    {% if user.is_authenticated %}
+        <!-- AFTER LOGIN -->
+         <div style="background-color: gray; display: flex;align-items: center;padding: 0px 20px 0px 20px;  justify-content: space-between; height: 10vh; width: 100vw;">
+
+        <a href="{% url 'hm' %}">Home</a>
+        <a href="{% url 'set_nav'  'myreply' %}">MyReply</a>
+        <a href="{% url 'set_nav' 'dp' %}">Department</a>
+        <a href="{% url 'set_nav' 'do' %}">Doctors</a>
+        <a href="{% url 'set_nav' 'Ab' %}">About</a>
+        <a href="{% url 'set_nav' 'cn' %}">Contact</a>
+        <a href="{% url 'set_nav' 'ser' %}">Service</a>
+        <a href="{% url 'logout' %}">Logout</a>
+      
+        
+    </div>
+    {% else %}
+        <!-- BEFORE LOGIN -->
+         
+            <div style="background-color: gray; display: flex;align-items: center;padding: 0px 20px 0px 20px;  justify-content: space-between; height: 80px; width: 100vw;">
+                <div><img src="" alt=""></div>
+            <div style=" display: flex; gap: 50px;"><a href="{% url 'hm' %}">Home</a>
+         <a  href="{% url 'login' %}">Login</a>
+        <a  href="{% url 'reg' %}">Register</a></div>
+        </div>
+    {% endif %}
+
+</div>
+
+
+
+{% block content %}
+{% endblock %}
+ 
+</body>
+</html>

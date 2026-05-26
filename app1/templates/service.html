@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .service-section {
+        background: linear-gradient(135deg, #eef7ff, #dbeafe, #f8fafc);
+        min-height: 100vh;
+        padding: 80px 0;
+    }
+
+    .section-title {
+        font-size: 45px;
+        font-weight: bold;
+        color: #0f172a;
+    }
+
+    .section-title span {
+        color: #2563eb;
+    }
+
+    .service-card {
+        position: relative;
+        border: none;
+        border-radius: 25px;
+        background: white;
+        overflow: hidden;
+        padding: 30px;
+        text-align: center;
+        transition: .5s;
+        height: 100%;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, .08);
+    }
+
+    .service-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0px 20px 40px rgba(0, 0, 0, .15);
+    }
+
+    .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+    }
+
+    /* Different colors */
+
+    .s1::before {
+        background: #ef4444;
+    }
+
+    .s2::before {
+        background: #3b82f6;
+    }
+
+    .s3::before {
+        background: #06b6d4;
+    }
+
+    .s4::before {
+        background: #22c55e;
+    }
+
+    .s5::before {
+        background: #8b5cf6;
+    }
+
+    .s6::before {
+        background: #f59e0b;
+    }
+
+    .icon-box {
+        width: 90px;
+        height: 90px;
+        background: #f1f5f9;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        margin-bottom: 20px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, .1);
+    }
+
+    .icon-box img {
+        width: 50px;
+    }
+
+    .service-btn {
+        background: linear-gradient(to right, #2563eb, #38bdf8);
+        border: none;
+        color: white;
+        padding: 10px 25px;
+        border-radius: 30px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    .service-btn:hover {
+        transform: scale(1.08);
+        transition: .3s;
+    }
+</style>
+
+<section class="service-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h1 class="section-title">
+                Our <span>Medical Services</span>
+            </h1>
+
+            <p class="text-muted">
+                We provide quality healthcare services with modern facilities
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Emergency -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s1">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966481.png">
+                    </div>
+
+                    <h4>Emergency Care</h4>
+
+                    <p>
+                        24/7 emergency services with quick response and expert doctors.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Cardiology -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s2">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png">
+                    </div>
+
+                    <h4>Cardiology</h4>
+
+                    <p>
+                        Advanced heart care with modern equipment and specialists.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Neurology -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s3">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png">
+                    </div>
+
+                    <h4>Neurology</h4>
+
+                    <p>
+                        Expert treatment for brain and nervous system disorders.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Pediatrics -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s4">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png">
+                    </div>
+
+                    <h4>Pediatrics</h4>
+
+                    <p>
+                        Comprehensive care for infants, children and adolescents.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Laboratory -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s5">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png">
+                    </div>
+
+                    <h4>Laboratory</h4>
+
+                    <p>
+                        Accurate diagnostic tests with fast and reliable results.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Pharmacy -->
+
+            <div class="col-lg-4 col-md-6">
+                <div class="service-card s6">
+
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4320/4320371.png">
+                    </div>
+
+                    <h4>Pharmacy</h4>
+
+                    <p>
+                        In-house pharmacy with a wide range of medicines available.
+                    </p>
+
+                    <button class="service-btn">
+                        Learn More
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

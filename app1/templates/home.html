@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .one {
+        height: 82vh;
+        background: url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .one::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(rgba(0, 0, 0, .65),
+                rgba(37, 99, 235, .5));
+    }
+
+    .two {
+        position: relative;
+        z-index: 2;
+        background: rgba(255, 255, 255, .15);
+        backdrop-filter: blur(15px);
+        padding: 50px;
+        border-radius: 30px;
+        text-align: center;
+        color: white;
+        max-width: 700px;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, .2);
+    }
+
+    .three {
+        font-size: 55px;
+        font-weight: bold;
+    }
+
+    .four{
+        font-size: 18px;
+        margin-top: 15px;
+    }
+
+    .five {
+        padding: 12px 35px;
+        border-radius: 30px;
+        background: white;
+        color: #2563eb;
+        font-weight: bold;
+        border: none;
+        transition: .4s;
+    }
+
+    .five:hover {
+        transform: scale(1.1);
+    }
+
+    .stats-box {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .stats {
+        background: rgba(255, 255, 255, .2);
+        padding: 15px 25px;
+        border-radius: 20px;
+        min-width: 120px;
+    }
+
+    .stats h4 {
+        font-weight: bold;
+        margin: 0;
+    }
+
+    footer {
+        background: #0f172a;
+        color: white;
+        padding: 15px;
+        text-align: center;
+        font-size: 18px;
+    }
+</style>
+<section class="one">
+    <div class="two">
+
+        <h1 class="three">
+            🏥 Welcome to Our Hospital
+        </h1>{% if request.user.is_authenticated %}
+        <h4 class="mt-3"> Hello, {{request.user.username}} {{request.user.last_name}}</h4>
+        {% endif %}
+
+        <p class="four">
+            Providing the best healthcare services with expert doctors and advanced medical technology.
+        </p>
+
+        <a href="{% url 'ser' %}">
+            <button class="five mt-3">
+                Explore Services
+            </button>
+        </a>
+
+        <div class="stats-box">
+            <div class="stats">
+                <h4>150+</h4>
+                <p>Doctors</p>
+            </div>
+
+            <div class="stats">
+                <h4>10K+</h4>
+                <p>Patients</p>
+            </div>
+
+            <div class="stats">
+                <h4>24/7</h4>
+                <p>Emergency</p>
+            </div>
+        </div>
+    </div>
+</section>
+<footer>
+    Designed by Shivam Kumar
+</footer>
+
+{% endblock %}

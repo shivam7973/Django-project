@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .about-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #e0f2fe, #dbeafe, #f0f9ff);
+        padding: 80px 0;
+    }
+
+    .about-card {
+        background: rgba(255, 255, 255, .7);
+        backdrop-filter: blur(10px);
+        border-radius: 30px;
+        padding: 40px;
+        box-shadow: 0px 15px 35px rgba(0, 0, 0, .1);
+    }
+
+    .about-image {
+        overflow: hidden;
+        border-radius: 25px;
+    }
+
+    .about-image img {
+        width: 100%;
+        border-radius: 25px;
+        transition: 0.6s;
+    }
+
+    .about-image:hover img {
+        transform: scale(1.1);
+    }
+
+    .about-title {
+        font-size: 42px;
+        font-weight: bold;
+        color: #0f172a;
+    }
+
+    .highlight {
+        color: #2563eb;
+    }
+
+    .feature {
+        background: white;
+        padding: 12px;
+        border-radius: 15px;
+        margin-bottom: 12px;
+        box-shadow: 0px 5px 10px rgba(0, 0, 0, .08);
+    }
+
+    .feature:hover {
+        transform: translateX(10px);
+        transition: .4s;
+    }
+
+    .stats {
+        background: white;
+        border-radius: 20px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, .08);
+    }
+
+    .stats h3 {
+        color: #2563eb;
+        font-weight: bold;
+    }
+
+    .btn-custom {
+        background: linear-gradient(to right, #2563eb, #38bdf8);
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 12px 30px;
+    }
+</style>
+
+<section class="about-section">
+
+    <div class="container">
+
+        <div class="about-card">
+
+            <div class="row align-items-center">
+
+                <!-- Left Image -->
+
+                <div class="col-lg-6">
+
+                    <div class="about-image">
+
+                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3 " height="400px "
+                            width="80px">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Content -->
+
+                <div class="col-lg-6 mt-">
+
+                    <h1 class="about-title">
+                        About <span class="highlight">Our Hospital</span>
+                    </h1>
+
+                    <p class="mt-4 text-muted">
+
+                        Welcome to our medical care center. We provide advanced healthcare services with modern
+                        technology and experienced doctors.
+
+                    </p>
+
+                    <p class="text-muted">
+
+                        Our mission is to deliver quality healthcare with compassionate patient care and 24/7 support.
+
+                    </p>
+
+
+                    <div class="mt-4">
+
+                        <div class="feature">
+                            ✔ Experienced Doctors
+                        </div>
+
+                        <div class="feature">
+                            ✔ 24/7 Emergency Services
+                        </div>
+
+                        <div class="feature">
+                            ✔ Advanced Medical Equipment
+                        </div>
+
+                        <div class="feature">
+                            ✔ Patient Friendly Environment
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-custom mt-3">
+                        Learn More
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="row mt-5">
+
+                <div class="col-md-4">
+                    <div class="stats">
+                        <h3>150+</h3>
+                        <p>Doctors</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stats">
+                        <h3>10K+</h3>
+                        <p>Patients Served</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stats">
+                        <h3>24/7</h3>
+                        <p>Emergency Support</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

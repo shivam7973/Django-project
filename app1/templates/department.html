@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #dbeafe, #f0f9ff, #e0f2fe);
+        min-height: 100vh;
+    }
+
+    .title {
+        font-size: 45px;
+        font-weight: bold;
+        background: linear-gradient(to right, #0f172a, #2563eb);
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+
+    .subtitle {
+        color: #555;
+        font-size: 18px;
+    }
+
+    .department-card {
+        height: 100%;
+        border-radius: 30px;
+        overflow: hidden;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, .2);
+        border: 1px solid rgba(255, 255, 255, .3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, .15);
+        transition: .5s;
+        position: relative;
+    }
+
+    .department-card:hover {
+        transform: translateY(-15px);
+    }
+
+    .department-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        opacity: .3;
+    }
+
+    .c1::before {
+        background: #ff4d6d;
+    }
+
+    .c2::before {
+        background: #00c6ff;
+    }
+
+    .c3::before {
+        background: #00d68f;
+    }
+
+    .c4::before {
+        background: #ff9f1c;
+    }
+
+    .c5::before {
+        background: #8338ec;
+    }
+
+    .c6::before {
+        background: #ffbe0b;
+    }
+
+    .icon {
+        width: 90px;
+        height: 90px;
+        padding: 18px;
+        background: white;
+        border-radius: 50%;
+        margin: auto;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, .2);
+    }
+
+    .learn-btn {
+        border: none;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-weight: bold;
+        background: linear-gradient(to right, #2563eb, #38bdf8);
+        color: white;
+        transition: .3s;
+    }
+
+    .learn-btn:hover {
+        transform: scale(1.1);
+    }
+</style>
+
+<div class="container py-5">
+
+    <div class="text-center mb-10">
+
+        <h1 class="title">
+            Hospital Departments
+        </h1>
+
+        <p class="subtitle">
+            Expert healthcare services with specialized departments
+        </p>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c1 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/2966/2966481.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    ❤️ Cardiology
+                </h4>
+
+                <p>
+                    Heart care services and treatment of cardiac diseases.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c2 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    🧠 Neurology
+                </h4>
+
+                <p>
+                    Advanced care for brain and nervous system disorders.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c3 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    👶 Pediatrics
+                </h4>
+
+                <p>
+                    Healthcare services for infants and children.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c4 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/4320/4320337.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    🦴 Orthopedics
+                </h4>
+
+                <p>
+                    Treatment for bones and joint conditions.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c5 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/2965/2965567.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    📷 Radiology
+                </h4>
+
+                <p>
+                    High-quality imaging including X-rays and scans.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+
+            </div>
+        </div>
+
+
+        <div class="col-lg-4 col-md-6">
+            <div class="card department-card c6 p-4 text-center">
+
+                <img src="https://cdn-icons-png.flaticon.com/512/4320/4320371.png" class="icon">
+
+                <h4 class="mt-4 fw-bold">
+                    🏥 General Medicine
+                </h4>
+
+                <p>
+                    Diagnosis and treatment for common illnesses.
+                </p>
+
+                <button class="learn-btn">
+                    Read More
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

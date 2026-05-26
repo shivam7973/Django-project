@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .reply-section {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #eef2ff, #dbeafe, #f0f9ff);
+        padding: 60px 0;
+    }
+
+    .page-title {
+        font-size: 40px;
+        font-weight: bold;
+        color: #1e293b;
+    }
+
+    .page-title span {
+        color: #2563eb;
+    }
+
+    .reply-card {
+        background: white;
+        border-radius: 25px;
+        padding: 25px;
+        margin-bottom: 25px;
+        box-shadow: 0px 10px 25px rgba(0, 0, 0, .08);
+        transition: .4s;
+        border-left: 8px solid #2563eb;
+    }
+
+    .reply-card:hover {
+        transform: translateY(-8px);
+    }
+
+    .subject {
+        font-size: 22px;
+        font-weight: bold;
+        color: #2563eb;
+    }
+
+    .user-msg {
+        background: #eff6ff;
+        padding: 15px;
+        border-radius: 15px;
+        margin-top: 15px;
+    }
+
+    .admin-msg {
+        background: #dcfce7;
+        padding: 15px;
+        border-radius: 15px;
+        margin-top: 15px;
+    }
+
+    .label {
+        font-weight: bold;
+        color: #0f172a;
+    }
+
+    .empty-reply {
+        color: #ef4444;
+        font-style: italic;
+    }
+</style>
+
+<section class="reply-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h1 class="page-title">
+                My <span>Replies</span>
+            </h1>
+
+            <p class="text-muted">
+                View your messages and admin responses
+            </p>
+
+        </div>
+
+        {% for i in data %}
+
+        <div class="reply-card">
+
+            <div class="subject">
+                📌 {{i.subject}}
+            </div>
+
+            <div class="user-msg">
+
+                <p class="label">
+                    Your Message:
+                </p>
+
+                <p>
+                    {{i.message}}
+                </p>
+
+            </div>
+
+            <div class="admin-msg">
+
+                <p class="label">
+                    Admin Reply:
+                </p>
+
+                {% if i.reply %}
+                <p>
+                    {{i.reply}}
+                </p>
+
+                {% else %}
+                <p class="empty-reply">
+                    Waiting for admin reply...
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
